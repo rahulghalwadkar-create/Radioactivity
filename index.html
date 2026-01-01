@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radioactivity Explorer</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .bounce-in {
+            animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="w-full h-full overflow-auto">
+   <main class="w-full min-h-full"><!-- Header -->
+    <header class="w-full py-8 px-6">
+     <div class="max-w-5xl mx-auto text-center">
+      <h1 id="main-title" class="mb-3 font-bold text-4xl">���️ Radioactivity Explorer</h1>
+      <p id="subtitle" class="font-medium text-xl">ICSE Class 10 Physics - Interactive Learning</p>
+     </div>
+    </header><!-- Main Content -->
+    <div class="max-w-5xl mx-auto px-6 pb-12"><!-- Back Button (hidden initially) -->
+     <div id="back-button-container" class="mb-6" style="display: none;"><button id="back-btn" class="px-6 py-3 rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-2"> ← Back to Topics </button>
+     </div><!-- Home Page - Topic Menu -->
+     <section id="home-page">
+      <div class="mb-8 p-6 rounded-2xl shadow-lg card-hover">
+       <h2 id="intro-heading" class="mb-4 font-bold text-2xl flex items-center gap-2">���️ <span>What is Radioactivity?</span></h2>
+       <p id="intro-text" class="leading-relaxed mb-4 text-base">Radioactivity is the spontaneous emission of radiation (alpha, beta, or gamma rays) from the nuclei of unstable atoms. This phenomenon occurs when unstable atomic nuclei break down naturally, releasing energy in the form of particles or electromagnetic waves.</p>
+      </div>
+      <div class="mb-6 text-center">
+       <h3 class="font-bold text-xl mb-2">📚 Choose a Topic to Explore:</h3>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4"><button class="topic-btn p-6 rounded-2xl shadow-lg text-left transition-all duration-300 hover:scale-105 hover:shadow-xl" data-topic="isotopes">
+        <div class="text-3xl mb-3">
+         ⚛️
+        </div><h3 class="font-bold text-lg mb-2">Isotopes, Isobars &amp; Isotones</h3><p class="text-sm">Learn about atomic variations - same element or different elements with unique nuclear properties</p></button> <button class="topic-btn p-6 rounded-2xl shadow-lg text-left transition-all duration-300 hover:scale-105 hover:shadow-xl" data-topic="radiation">
+        <div class="text-3xl mb-3">
+         ☢️
+        </div><h3 class="font-bold text-lg mb-2">Types of Radiation</h3><p class="text-sm">Explore Alpha, Beta, and Gamma radiation - their properties, penetration power, and behavior</p></button> <button class="topic-btn p-6 rounded-2xl shadow-lg text-left transition-all duration-300 hover:scale-105 hover:shadow-xl" data-topic="halflife">
+        <div class="text-3xl mb-3">
+         ⏱️
+        </div><h3 class="font-bold text-lg mb-2">Half-Life &amp; Decay</h3><p class="text-sm">Understand radioactive decay, half-life calculations, and nuclear equations</p></button> <button class="topic-btn p-6 rounded-2xl shadow-lg text-left transition-all duration-300 hover:scale-105 hover:shadow-xl" data-topic="nuclear">
+        <div class="text-3xl mb-3">
+         💥
+        </div><h3 class="font-bold text-lg mb-2">Nuclear Fission &amp; Fusion</h3><p class="text-sm">Discover how atoms split and combine to release enormous amounts of energy</p></button> <button class="topic-btn p-6 rounded-2xl shadow-lg text-left transition-all duration-300 hover:scale-105 hover:shadow-xl" data-topic="applications">
+        <div class="text-3xl mb-3">
+         💡
+        </div><h3 class="font-bold text-lg mb-2">Applications</h3><p class="text-sm">See real-world uses of radioactivity in medicine, industry, energy, and research</p></button> <button class="topic-btn p-6 rounded-2xl shadow-lg text-left transition-all duration-300 hover:scale-105 hover:shadow-xl" data-topic="summary">
+        <div class="text-3xl mb-3">
+         📝
+        </div><h3 class="font-bold text-lg mb-2">Key Points Summary</h3><p class="text-sm">Review all the important concepts and comparisons in one place</p></button>
+      </div>
+     </section><!-- Isotopes Section -->
+     <section id="isotopes-section" style="display: none;">
+      <div class="mb-8 p-6 rounded-2xl shadow-lg card-hover">
+       <h2 class="mb-4 font-bold text-2xl flex items-center gap-2">⚛️ <span>Atomic Variations: Isotopes, Isobars &amp; Isotones</span></h2>
+       <p class="mb-6 leading-relaxed">Atoms of different elements (or the same element) can have different combinations of protons and neutrons. Let's explore these fascinating variations!</p>
+       <div class="grid md:grid-cols-3 gap-4 mb-6"><button class="atomic-btn px-6 py-4 rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105" data-type="isotopes"> 🔵 Isotopes </button> <button class="atomic-btn px-6 py-4 rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105" data-type="isobars"> 🟢 Isobars </button> <button class="atomic-btn px-6 py-4 rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105" data-type="isotones"> 🟡 Isotones </button>
+       </div>
+       <div id="atomic-display" class="p-6 rounded-xl min-h-64"></div>
+      </div><!-- Comparison Table -->
+      <div class="mb-8 p-6 rounded-2xl shadow-lg card-hover">
+       <h2 class="mb-4 font-bold text-2xl">📊 Quick Comparison Table</h2>
+       <div class="overflow-x-auto">
+        <table class="w-full border-collapse">
+         <thead>
+          <tr>
+           <th class="p-3 text-left font-semibold border-b-2">Type</th>
+           <th class="p-3 text-left font-semibold border-b-2">Same?</th>
+           <th class="p-3 text-left font-semibold border-b-2">Different?</th>
+           <th class="p-3 text-left font-semibold border-b-2">Example</th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr>
+           <td class="p-3 border-b font-bold">Isotopes 🔵</td>
+           <td class="p-3 border-b">Protons (Z) ��<br>
+            Element ✅</td>
+           <td class="p-3 border-b">Neutrons (N) ❌<br>
+            Mass number (A) ❌</td>
+           <td class="p-3 border-b">¹²C, ¹³C, ¹⁴C</td>
+          </tr>
+          <tr>
+           <td class="p-3 border-b font-bold">Isobars 🟢</td>
+           <td class="p-3 border-b">Mass number (A) ✅</td>
+           <td class="p-3 border-b">Protons (Z) ❌<br>
+            Neutrons (N) ❌<br>
+            Element ���</td>
+           <td class="p-3 border-b">¹⁴C, ¹⁴N</td>
+          </tr>
+          <tr>
+           <td class="p-3 font-bold">Isotones 🟡</td>
+           <td class="p-3">Neutrons (N) ✅</td>
+           <td class="p-3">Protons (Z) ❌<br>
+            Mass number (A) ❌<br>
+            Element ❌</td>
+           <td class="p-3">¹³C, ¹⁴N</td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div>
+     </section><!-- Radiation Section -->
+     <section id="radiation-section" style="display: none;">
+      <div class="mb-8 p-6 rounded-2xl shadow-lg card-hover">
+       <h2 class="mb-6 font-bold text-2xl">��� Interactive Radiation Explorer</h2>
+       <div class="flex gap-3 mb-6 flex-wrap"><button class="radiation-btn px-6 py-3 rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105" data-radiation="alpha"> α Alpha </button> <button class="radiation-btn px-6 py-3 rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105" data-radiation="beta"> β Beta </button> <button class="radiation-btn px-6 py-3 rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105" data-radiation="gamma"> γ Gamma </button>
+       </div>
+       <div id="radiation-display" class="p-6 rounded-xl min-h-64"></div><!-- Penetration Power Simulator -->
+       <div class="mt-6 p-4 rounded-lg">
+        <h3 class="font-bold text-lg mb-3">🎯 Penetration Power Simulator</h3>
+        <p class="mb-3">Click materials to see if radiation passes through:</p>
+        <div class="flex gap-3 flex-wrap mb-4"><button class="material-btn px-4 py-2 rounded-lg font-semibold transition-all hover:scale-105" data-material="paper"> 📄 Paper </button> <button class="material-btn px-4 py-2 rounded-lg font-semibold transition-all hover:scale-105" data-material="aluminum"> 🔧 Aluminum </button> <button class="material-btn px-4 py-2 rounded-lg font-semibold transition-all hover:scale-105" data-material="lead"> 🛡️ Lead </button>
+        </div>
+        <div id="penetration-result" class="p-4 rounded-lg text-center font-semibold min-h-16 flex items-center justify-center"></div>
+       </div>
+      </div><!-- Properties Comparison Table -->
+      <div class="mb-8 p-6 rounded-2xl shadow-lg card-hover">
+       <h2 class="mb-4 font-bold text-2xl">📊 Comparison Table</h2>
+       <div class="overflow-x-auto">
+        <table class="w-full border-collapse">
+         <thead>
+          <tr>
+           <th class="p-3 text-left font-semibold border-b-2">Property</th>
+           <th class="p-3 text-left font-semibold border-b-2">α Alpha</th>
+           <th class="p-3 text-left font-semibold border-b-2">β Beta</th>
+           <th class="p-3 text-left font-semibold border-b-2">γ Gamma</th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr>
+           <td class="p-3 border-b font-medium">Nature</td>
+           <td class="p-3 border-b">Helium nuclei</td>
+           <td class="p-3 border-b">Electrons</td>
+           <td class="p-3 border-b">EM waves</td>
+          </tr>
+          <tr>
+           <td class="p-3 border-b font-medium">Charge</td>
+           <td class="p-3 border-b">+2e ⚡</td>
+           <td class="p-3 border-b">-1e ⚡</td>
+           <td class="p-3 border-b">No charge</td>
+          </tr>
+          <tr>
+           <td class="p-3 border-b font-medium">Mass</td>
+           <td class="p-3 border-b">4 amu 🏋️</td>
+           <td class="p-3 border-b">1/1840 amu</td>
+           <td class="p-3 border-b">Zero</td>
+          </tr>
+          <tr>
+           <td class="p-3 border-b font-medium">Speed</td>
+           <td class="p-3 border-b">~10% of c 🐌</td>
+           <td class="p-3 border-b">~90% of c 🏃</td>
+           <td class="p-3 border-b">Speed of light 🚀</td>
+          </tr>
+          <tr>
+           <td class="p-3 border-b font-medium">Penetration</td>
+           <td class="p-3 border-b">Paper stops it 📄</td>
+           <td class="p-3 border-b">Aluminum stops it 🔧</td>
+           <td class="p-3 border-b">Need thick lead 🛡️</td>
+          </tr>
+          <tr>
+           <td class="p-3 font-medium">Ionization</td>
+           <td class="p-3">Highest 💥</td>
+           <td class="p-3">Medium ⚡</td>
+           <td class="p-3">Lowest ✨</td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div>
+     </section><!-- Half-Life Section -->
+     <section id="halflife-section" style="display: none;">
+      <div class="mb-8 p-6 rounded-2xl shadow-lg card-hover">
+       <h2 class="mb-4 font-bold text-2xl flex items-center gap-2">⏱️ <span>Half-Life Decay Simulator</span></h2>
+       <p class="mb-4 leading-relaxed">Watch atoms decay over time! Move the slider to simulate half-life periods.</p>
+       <div class="p-4 rounded-lg mb-4"><label for="half-life-slider" class="block font-semibold mb-2">Number of Half-Lives: <span id="hl-value">0</span></label> <input type="range" id="half-life-slider" min="0" max="5" value="0" step="1" class="w-full mb-4">
+        <div class="flex justify-between mb-4 font-semibold"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+        </div>
+        <div id="half-life-display" class="p-4 rounded-lg text-center">
+         <div id="atoms-grid" class="grid grid-cols-8 gap-2 max-w-md mx-auto mb-4"></div>
+         <p id="remaining-text" class="font-semibold text-lg"></p>
+         <p id="percentage-text" class="font-medium mt-2"></p>
+        </div>
+       </div>
+       <div class="p-4 rounded-lg">
+        <p class="font-semibold mb-2">Formula:</p>
+        <div class="font-mono p-3 rounded text-center text-lg font-bold">
+         N = N₀ × (½)ⁿ
+        </div>
+        <p class="mt-2 text-center">Where: N = remaining atoms, N₀ = initial atoms, n = number of half-lives</p>
+       </div>
+      </div>
+     </section><!-- Nuclear Section -->
+     <section id="nuclear-section" style="display: none;">
+      <div class="mb-8 p-6 rounded-2xl shadow-lg card-hover">
+       <h2 class="mb-4 font-bold text-2xl flex items-center gap-2">⚛️ <span>Nuclear Fission &amp; Fusion</span></h2>
+       <div class="mb-8 p-5 rounded-xl">
+        <h3 class="text-xl font-bold mb-4 flex items-center gap-2">💥 <span>Nuclear Fission - Splitting Atoms</span></h3>
+        <p class="mb-4 leading-relaxed"><strong>Definition:</strong> The process of splitting a heavy nucleus into two or more lighter nuclei, releasing enormous amounts of energy.</p>
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+         <div class="p-4 rounded-lg">
+          <h4 class="font-semibold mb-3">🔑 Key Points:</h4>
+          <ul class="space-y-2 list-disc list-inside">
+           <li>Heavy nucleus (like U-235) splits into lighter nuclei</li>
+           <li>Triggered by neutron bombardment</li>
+           <li>Releases 2-3 neutrons per fission</li>
+           <li>Creates a chain reaction</li>
+           <li>Used in nuclear power plants</li>
+          </ul>
+         </div>
+         <div class="p-4 rounded-lg">
+          <h4 class="font-semibold mb-3">📝 Example:</h4>
+          <div class="font-mono p-4 rounded text-center mb-3">
+           ²³⁵U + ¹n → ¹⁴¹Ba + ⁹²Kr + 3¹n + Energy
+          </div>
+          <p class="text-sm">💡 Those 3 neutrons can split 3 more atoms → chain reaction!</p>
+         </div>
+        </div>
+       </div>
+       <div class="mb-6 p-5 rounded-xl">
+        <h3 class="text-xl font-bold mb-4 flex items-center gap-2">☀️ <span>Nuclear Fusion - Combining Atoms</span></h3>
+        <p class="mb-4 leading-relaxed"><strong>Definition:</strong> The process of combining two light nuclei to form a heavier nucleus, releasing tremendous amounts of energy.</p>
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+         <div class="p-4 rounded-lg">
+          <h4 class="font-semibold mb-3">🔑 Key Points:</h4>
+          <ul class="space-y-2 list-disc list-inside">
+           <li>Light nuclei (like hydrogen) combine</li>
+           <li>Requires extremely high temperature</li>
+           <li>Powers the Sun and all stars</li>
+           <li>Releases more energy than fission</li>
+           <li>Clean energy - minimal waste</li>
+          </ul>
+         </div>
+         <div class="p-4 rounded-lg">
+          <h4 class="font-semibold mb-3">📝 Example:</h4>
+          <div class="font-mono p-4 rounded text-center mb-3">
+           ²H + ³H → ⁴He + ¹n + Energy
+          </div>
+          <p class="text-sm">☀️ This is the same reaction that powers our Sun!</p>
+         </div>
+        </div>
+       </div><!-- Comparison Table -->
+       <div class="mb-6 p-5 rounded-xl">
+        <h3 class="text-xl font-bold mb-4 flex items-center gap-2">⚖️ <span>Fission vs Fusion - Complete Comparison</span></h3>
+        <div class="overflow-x-auto">
+         <table class="w-full border-collapse">
+          <thead>
+           <tr>
+            <th class="p-3 text-left font-semibold border-b-2">Property</th>
+            <th class="p-3 text-left font-semibold border-b-2">💥 Nuclear Fission</th>
+            <th class="p-3 text-left font-semibold border-b-2">☀️ Nuclear Fusion</th>
+           </tr>
+          </thead>
+          <tbody>
+           <tr>
+            <td class="p-3 border-b font-bold">Process</td>
+            <td class="p-3 border-b">Splitting heavy nucleus</td>
+            <td class="p-3 border-b">Combining light nuclei</td>
+           </tr>
+           <tr>
+            <td class="p-3 border-b font-bold">Fuel Used</td>
+            <td class="p-3 border-b">Heavy atoms (U-235, Pu-239)</td>
+            <td class="p-3 border-b">Light atoms (Hydrogen isotopes)</td>
+           </tr>
+           <tr>
+            <td class="p-3 border-b font-bold">Conditions</td>
+            <td class="p-3 border-b">Room temperature, neutron bombardment</td>
+            <td class="p-3 border-b">Extremely high temperature (millions of °C)</td>
+           </tr>
+           <tr>
+            <td class="p-3 border-b font-bold">Energy Released</td>
+            <td class="p-3 border-b">Large amounts</td>
+            <td class="p-3 border-b">Much larger amounts (per unit mass)</td>
+           </tr>
+           <tr>
+            <td class="p-3 border-b font-bold">Chain Reaction</td>
+            <td class="p-3 border-b">Yes - can sustain itself</td>
+            <td class="p-3 border-b">No - requires continuous high temperature</td>
+           </tr>
+           <tr>
+            <td class="p-3 border-b font-bold">Radioactive Waste</td>
+            <td class="p-3 border-b">Produces dangerous long-lived waste ☢️</td>
+            <td class="p-3 border-b">Minimal radioactive waste ✅</td>
+           </tr>
+           <tr>
+            <td class="p-3 border-b font-bold">Control</td>
+            <td class="p-3 border-b">Easier to control and sustain</td>
+            <td class="p-3 border-b">Very difficult to control</td>
+           </tr>
+           <tr>
+            <td class="p-3 border-b font-bold">Current Use</td>
+            <td class="p-3 border-b">Nuclear power plants, atomic bombs</td>
+            <td class="p-3 border-b">Hydrogen bombs, experimental reactors</td>
+           </tr>
+           <tr>
+            <td class="p-3 border-b font-bold">Natural Occurrence</td>
+            <td class="p-3 border-b">Rare in nature</td>
+            <td class="p-3 border-b">Powers all stars including the Sun 🌟</td>
+           </tr>
+           <tr>
+            <td class="p-3 border-b font-bold">Fuel Availability</td>
+            <td class="p-3 border-b">Limited - uranium is rare</td>
+            <td class="p-3 border-b">Abundant - hydrogen from water</td>
+           </tr>
+           <tr>
+            <td class="p-3 border-b font-bold">Safety Risk</td>
+            <td class="p-3 border-b">Meltdown risk, radiation leaks</td>
+            <td class="p-3 border-b">Safer - reaction stops if containment fails</td>
+           </tr>
+           <tr>
+            <td class="p-3 font-bold">Future Potential</td>
+            <td class="p-3">Currently in use</td>
+            <td class="p-3">Future clean energy source 🚀</td>
+           </tr>
+          </tbody>
+         </table>
+        </div>
+       </div><!-- Key Takeaways -->
+       <div class="p-5 rounded-xl">
+        <h3 class="text-xl font-bold mb-4">💡 Key Takeaways</h3>
+        <div class="grid md:grid-cols-2 gap-4">
+         <div class="p-4 rounded-lg">
+          <h4 class="font-bold mb-2 flex items-center gap-2">💥 Fission</h4>
+          <ul class="space-y-2 text-sm">
+           <li>✅ Technology exists today</li>
+           <li>✅ Controllable and practical</li>
+           <li>❌ Produces radioactive waste</li>
+           <li>❌ Limited fuel supply</li>
+           <li>❌ Risk of accidents</li>
+          </ul>
+         </div>
+         <div class="p-4 rounded-lg">
+          <h4 class="font-bold mb-2 flex items-center gap-2">☀️ Fusion</h4>
+          <ul class="space-y-2 text-sm">
+           <li>✅ Clean - minimal waste</li>
+           <li>✅ Abundant fuel (hydrogen)</li>
+           <li>✅ More energy per reaction</li>
+           <li>❌ Extremely difficult to achieve</li>
+           <li>❌ Still experimental</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Applications Section -->
+     <section id="applications-section" style="display: none;">
+      <div class="mb-8 p-6 rounded-2xl shadow-lg card-hover">
+       <h2 class="mb-4 font-bold text-2xl flex items-center gap-2">💡 <span>Applications (Click to reveal!)</span></h2>
+       <div class="grid md:grid-cols-2 gap-4">
+        <div class="app-card p-4 rounded-lg cursor-pointer transition-all hover:scale-102" data-card="medical">
+         <h3 class="font-semibold mb-2 flex items-center gap-2 text-lg">🏥 <span>Medical Uses</span></h3>
+         <div class="card-front">
+          <p class="text-sm">Click to see examples! 👆</p>
+         </div>
+         <ul class="card-back space-y-2 list-disc list-inside" style="display: none;">
+          <li>Cancer treatment (radiotherapy)</li>
+          <li>Medical imaging (PET scans)</li>
+          <li>Sterilization of equipment</li>
+          <li>Diagnostic tracers</li>
+         </ul>
+        </div>
+        <div class="app-card p-4 rounded-lg cursor-pointer transition-all hover:scale-102" data-card="industrial">
+         <h3 class="font-semibold mb-2 flex items-center gap-2 text-lg">🏭 <span>Industrial Uses</span></h3>
+         <div class="card-front">
+          <p class="text-sm">Click to see examples! 👆</p>
+         </div>
+         <ul class="card-back space-y-2 list-disc list-inside" style="display: none;">
+          <li>Carbon dating (archaeology)</li>
+          <li>Food preservation</li>
+          <li>Thickness gauging</li>
+          <li>Smoke detectors</li>
+         </ul>
+        </div>
+        <div class="app-card p-4 rounded-lg cursor-pointer transition-all hover:scale-102" data-card="energy">
+         <h3 class="font-semibold mb-2 flex items-center gap-2 text-lg">⚡ <span>Energy Production</span></h3>
+         <div class="card-front">
+          <p class="text-sm">Click to see examples! 👆</p>
+         </div>
+         <ul class="card-back space-y-2 list-disc list-inside" style="display: none;">
+          <li>Nuclear power plants</li>
+          <li>Submarine propulsion</li>
+          <li>Space exploration</li>
+          <li>Remote research stations</li>
+         </ul>
+        </div>
+        <div class="app-card p-4 rounded-lg cursor-pointer transition-all hover:scale-102" data-card="research">
+         <h3 class="font-semibold mb-2 flex items-center gap-2 text-lg">🔬 <span>Research</span></h3>
+         <div class="card-front">
+          <p class="text-sm">Click to see examples! 👆</p>
+         </div>
+         <ul class="card-back space-y-2 list-disc list-inside" style="display: none;">
+          <li>Radioactive tracers</li>
+          <li>Mutation studies in plants</li>
+          <li>Scientific experiments</li>
+          <li>Material analysis</li>
+         </ul>
+        </div>
+       </div>
+      </div>
+     </section><!-- Summary Section -->
+     <section id="summary-section" style="display: none;">
+      <div class="p-6 rounded-2xl shadow-lg card-hover">
+       <h2 class="mb-4 font-bold text-2xl flex items-center gap-2">📝 <span>Key Points to Remember</span></h2>
+       <ul class="space-y-3">
+        <li class="flex items-start gap-3"><span class="font-bold mt-1">•</span> <span>Radioactivity is the spontaneous emission of radiation from unstable atomic nuclei</span></li>
+        <li class="flex items-start gap-3"><span class="font-bold mt-1">•</span> <span>Alpha particles are helium nuclei, beta particles are electrons, gamma rays are electromagnetic waves</span></li>
+        <li class="flex items-start gap-3"><span class="font-bold mt-1">•</span> <span>Half-life is constant for each radioactive element and cannot be changed</span></li>
+        <li class="flex items-start gap-3"><span class="font-bold mt-1">•</span> <span>Alpha particles have highest ionization but lowest penetration power</span></li>
+        <li class="flex items-start gap-3"><span class="font-bold mt-1">•</span> <span>Gamma rays have highest penetration but lowest ionization power</span></li>
+        <li class="flex items-start gap-3"><span class="font-bold mt-1">•</span> <span>Nuclear fission splits heavy atoms, nuclear fusion combines light atoms</span></li>
+        <li class="flex items-start gap-3"><span class="font-bold mt-1">•</span> <span>Radioactivity has both beneficial applications and serious health hazards</span></li>
+       </ul>
+      </div>
+     </section>
+    </div>
+   </main>
+  </div>
+  <script>
+        const defaultConfig = {
+            background_color: '#0f172a',
+            surface_color: '#ffffff',
+            text_color: '#1e293b',
+            primary_action_color: '#3b82f6',
+            secondary_action_color: '#8b5cf6',
+            font_family: 'system-ui',
+            font_size: 16,
+            main_title: '☢️ Radioactivity Explorer',
+            subtitle: 'ICSE Class 10 Physics - Interactive Learning',
+            intro_heading: 'What is Radioactivity?',
+            intro_text: 'Radioactivity is the spontaneous emission of radiation (alpha, beta, or gamma rays) from the nuclei of unstable atoms. This phenomenon occurs when unstable atomic nuclei break down naturally, releasing energy in the form of particles or electromagnetic waves.'
+        };
+
+        let currentRadiation = 'alpha';
+        let currentAtomicType = 'isotopes';
+
+        // Navigation Functions
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = ['home-page', 'isotopes-section', 'radiation-section', 'halflife-section', 'nuclear-section', 'applications-section', 'summary-section'];
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+            
+            // Show selected section
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.style.display = 'block';
+            }
+            
+            // Show/hide back button
+            const backBtn = document.getElementById('back-button-container');
+            if (sectionId === 'home-page') {
+                backBtn.style.display = 'none';
+            } else {
+                backBtn.style.display = 'block';
+            }
+            
+            // Initialize section-specific content
+            if (sectionId === 'isotopes-section') {
+                showAtomicType('isotopes');
+            } else if (sectionId === 'radiation-section') {
+                showRadiation('alpha');
+            } else if (sectionId === 'halflife-section') {
+                updateHalfLife(0);
+            }
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Atomic Type Display
+        function showAtomicType(type) {
+            currentAtomicType = type;
+            const display = document.getElementById('atomic-display');
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const text = config.text_color || defaultConfig.text_color;
+            const primary = config.primary_action_color || defaultConfig.primary_action_color;
+            
+            // Update button styles
+            document.querySelectorAll('.atomic-btn').forEach(btn => {
+                if (btn.dataset.type === type) {
+                    btn.style.background = primary;
+                    btn.style.color = config.surface_color || defaultConfig.surface_color;
+                } else {
+                    btn.style.background = config.secondary_action_color || defaultConfig.secondary_action_color;
+                    btn.style.color = config.surface_color || defaultConfig.surface_color;
+                }
+            });
+            
+            let content = '';
+            if (type === 'isotopes') {
+                content = `
+                    <div class="fade-in">
+                        <h3 class="text-xl font-bold mb-4">🔵 Isotopes - Same Element, Different Mass!</h3>
+                        <p class="mb-4"><strong>Definition:</strong> Atoms of the same element with the same number of protons but different numbers of neutrons.</p>
+                        <div class="p-4 rounded-lg mb-4" style="background: ${primary}20; border-left: 4px solid ${primary};">
+                            <p class="font-semibold mb-2">Key Points:</p>
+                            <ul class="space-y-2">
+                                <li>✅ Same atomic number (Z)</li>
+                                <li>✅ Same element</li>
+                                <li>❌ Different mass number (A)</li>
+                                <li>❌ Different number of neutrons</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-lg" style="background: ${primary}10;">
+                            <h4 class="font-bold mb-3">📝 Example: Carbon Isotopes</h4>
+                            <div class="space-y-2 font-mono">
+                                <div class="p-2 rounded" style="background: ${primary}20;">¹²C: 6 protons + 6 neutrons = 12</div>
+                                <div class="p-2 rounded" style="background: ${primary}20;">¹³C: 6 protons + 7 neutrons = 13</div>
+                                <div class="p-2 rounded" style="background: ${primary}20;">¹⁴C: 6 protons + 8 neutrons = 14</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'isobars') {
+                content = `
+                    <div class="fade-in">
+                        <h3 class="text-xl font-bold mb-4">🟢 Isobars - Same Mass, Different Elements!</h3>
+                        <p class="mb-4"><strong>Definition:</strong> Atoms of different elements with the same mass number but different numbers of protons.</p>
+                        <div class="p-4 rounded-lg mb-4" style="background: ${primary}20; border-left: 4px solid ${primary};">
+                            <p class="font-semibold mb-2">Key Points:</p>
+                            <ul class="space-y-2">
+                                <li>✅ Same mass number (A)</li>
+                                <li>❌ Different atomic number (Z)</li>
+                                <li>❌ Different elements</li>
+                                <li>❌ Different chemical properties</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-lg" style="background: ${primary}10;">
+                            <h4 class="font-bold mb-3">📝 Example: Mass Number 14</h4>
+                            <div class="space-y-2 font-mono">
+                                <div class="p-2 rounded" style="background: ${primary}20;">¹⁴C: 6 protons + 8 neutrons = 14</div>
+                                <div class="p-2 rounded" style="background: ${primary}20;">¹⁴N: 7 protons + 7 neutrons = 14</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                content = `
+                    <div class="fade-in">
+                        <h3 class="text-xl font-bold mb-4">🟡 Isotones - Same Neutrons!</h3>
+                        <p class="mb-4"><strong>Definition:</strong> Atoms of different elements with the same number of neutrons.</p>
+                        <div class="p-4 rounded-lg mb-4" style="background: ${primary}20; border-left: 4px solid ${primary};">
+                            <p class="font-semibold mb-2">Key Points:</p>
+                            <ul class="space-y-2">
+                                <li>✅ Same number of neutrons (N)</li>
+                                <li>❌ Different atomic number (Z)</li>
+                                <li>❌ Different mass number (A)</li>
+                                <li>❌ Different elements</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-lg" style="background: ${primary}10;">
+                            <h4 class="font-bold mb-3">📝 Example: 7 Neutrons</h4>
+                            <div class="space-y-2 font-mono">
+                                <div class="p-2 rounded" style="background: ${primary}20;">¹³C: 6 protons + 7 neutrons</div>
+                                <div class="p-2 rounded" style="background: ${primary}20;">¹⁴N: 7 protons + 7 neutrons</div>
+                                <div class="p-2 rounded" style="background: ${primary}20;">¹⁵O: 8 protons + 7 neutrons</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            display.innerHTML = content;
+            display.style.color = text;
+        }
+
+        // Radiation Display
+        function showRadiation(type) {
+            currentRadiation = type;
+            const display = document.getElementById('radiation-display');
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const text = config.text_color || defaultConfig.text_color;
+            const primary = config.primary_action_color || defaultConfig.primary_action_color;
+            
+            // Update button styles
+            document.querySelectorAll('.radiation-btn').forEach(btn => {
+                if (btn.dataset.radiation === type) {
+                    btn.style.background = primary;
+                    btn.style.color = config.surface_color || defaultConfig.surface_color;
+                } else {
+                    btn.style.background = config.secondary_action_color || defaultConfig.secondary_action_color;
+                    btn.style.color = config.surface_color || defaultConfig.surface_color;
+                }
+            });
+            
+            let content = '';
+            if (type === 'alpha') {
+                content = `
+                    <div class="fade-in">
+                        <h3 class="text-xl font-bold mb-4">α Alpha Particles - The Heavyweights!</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-2">Properties:</h4>
+                                <ul class="space-y-2">
+                                    <li>⚡ Positively charged (+2e)</li>
+                                    <li>🎯 Helium nucleus (2p + 2n)</li>
+                                    <li>🏋️ Largest mass (4 amu)</li>
+                                    <li>🐌 Slowest (~10% of c)</li>
+                                    <li>💥 Highest ionization</li>
+                                    <li>📄 Stopped by paper</li>
+                                </ul>
+                            </div>
+                            <div class="text-center text-6xl">
+                                ⚛️
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'beta') {
+                content = `
+                    <div class="fade-in">
+                        <h3 class="text-xl font-bold mb-4">β Beta Particles - The Speedsters!</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-2">Properties:</h4>
+                                <ul class="space-y-2">
+                                    <li>⚡ Negatively charged (-1e)</li>
+                                    <li>🎯 Fast electrons</li>
+                                    <li>🪶 Very small mass</li>
+                                    <li>🏃 High speed (~90% of c)</li>
+                                    <li>⚡ Medium ionization</li>
+                                    <li>🔧 Stopped by aluminum</li>
+                                </ul>
+                            </div>
+                            <div class="text-center text-6xl">
+                                ⚡
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                content = `
+                    <div class="fade-in">
+                        <h3 class="text-xl font-bold mb-4">γ Gamma Rays - The Penetrators!</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-2">Properties:</h4>
+                                <ul class="space-y-2">
+                                    <li>⭕ No charge (neutral)</li>
+                                    <li>🌊 EM waves</li>
+                                    <li>🎈 No mass</li>
+                                    <li>🚀 Speed of light</li>
+                                    <li>✨ Lowest ionization</li>
+                                    <li>🛡️ Need thick lead</li>
+                                </ul>
+                            </div>
+                            <div class="text-center text-6xl">
+                                🌊
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            display.innerHTML = content;
+            display.style.color = text;
+        }
+
+        // Penetration Test
+        function testPenetration(material) {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const primary = config.primary_action_color || defaultConfig.primary_action_color;
+            const text = config.text_color || defaultConfig.text_color;
+            const result = document.getElementById('penetration-result');
+            
+            let message = '';
+            let canPass = false;
+            
+            if (material === 'paper') {
+                if (currentRadiation === 'alpha') {
+                    message = '❌ Blocked! Alpha cannot pass through paper.';
+                } else {
+                    message = '✅ Passes through! Beta and Gamma penetrate paper.';
+                    canPass = true;
+                }
+            } else if (material === 'aluminum') {
+                if (currentRadiation === 'gamma') {
+                    message = '✅ Passes through! Gamma penetrates aluminum.';
+                    canPass = true;
+                } else {
+                    message = '❌ Blocked! Alpha and Beta stopped by aluminum.';
+                }
+            } else if (material === 'lead') {
+                message = '❌ Blocked! Thick lead blocks all radiation.';
+            }
+            
+            result.textContent = message;
+            result.style.background = canPass ? `${primary}30` : '#fee2e2';
+            result.style.color = text;
+        }
+
+        // Half-Life Update
+        function updateHalfLife(n) {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const primary = config.primary_action_color || defaultConfig.primary_action_color;
+            const secondary = config.secondary_action_color || defaultConfig.secondary_action_color;
+            const text = config.text_color || defaultConfig.text_color;
+            
+            document.getElementById('hl-value').textContent = n;
+            
+            const totalAtoms = 64;
+            const remaining = Math.round(totalAtoms / Math.pow(2, n));
+            const percentage = ((remaining / totalAtoms) * 100).toFixed(1);
+            
+            const grid = document.getElementById('atoms-grid');
+            grid.innerHTML = '';
+            
+            for (let i = 0; i < totalAtoms; i++) {
+                const atom = document.createElement('div');
+                atom.className = 'w-6 h-6 rounded-full transition-all duration-500';
+                atom.style.background = i < remaining ? primary : `${secondary}40`;
+                grid.appendChild(atom);
+            }
+            
+            document.getElementById('remaining-text').textContent = `${remaining} atoms remaining out of ${totalAtoms}`;
+            document.getElementById('remaining-text').style.color = text;
+            document.getElementById('percentage-text').textContent = `${percentage}% of original sample`;
+            document.getElementById('percentage-text').style.color = text;
+        }
+
+        // Apply Config
+        function applyConfig(config) {
+            const bg = config.background_color || defaultConfig.background_color;
+            const surface = config.surface_color || defaultConfig.surface_color;
+            const text = config.text_color || defaultConfig.text_color;
+            const primary = config.primary_action_color || defaultConfig.primary_action_color;
+            const secondary = config.secondary_action_color || defaultConfig.secondary_action_color;
+            const fontFamily = config.font_family || defaultConfig.font_family;
+            const fontSize = config.font_size || defaultConfig.font_size;
+            
+            const baseFontStack = 'system-ui, -apple-system, sans-serif';
+            const fullFontFamily = `${fontFamily}, ${baseFontStack}`;
+
+            document.getElementById('app-wrapper').style.background = bg;
+            document.getElementById('app-wrapper').style.color = text;
+            document.getElementById('app-wrapper').style.fontFamily = fullFontFamily;
+
+            // Update card surfaces
+            document.querySelectorAll('.card-hover, .topic-btn, .app-card').forEach(el => {
+                el.style.background = surface;
+                el.style.color = text;
+            });
+
+            // Update title
+            const title = document.getElementById('main-title');
+            title.style.fontSize = `${fontSize * 2}px`;
+            title.style.color = surface;
+            title.textContent = config.main_title || defaultConfig.main_title;
+            
+            // Update subtitle
+            const subtitle = document.getElementById('subtitle');
+            subtitle.style.fontSize = `${fontSize * 1.25}px`;
+            subtitle.style.color = surface;
+            subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+
+            // Update intro
+            document.getElementById('intro-heading').textContent = config.intro_heading || defaultConfig.intro_heading;
+            document.getElementById('intro-text').textContent = config.intro_text || defaultConfig.intro_text;
+
+            // Update headings
+            document.querySelectorAll('h2').forEach(h => h.style.fontSize = `${fontSize * 1.5}px`);
+            document.querySelectorAll('h3').forEach(h => h.style.fontSize = `${fontSize * 1.25}px`);
+            document.querySelectorAll('h4').forEach(h => h.style.fontSize = `${fontSize * 1.1}px`);
+            document.querySelectorAll('p, li, td, th, label, button').forEach(el => el.style.fontSize = `${fontSize}px`);
+
+            // Update buttons
+            const backBtn = document.getElementById('back-btn');
+            backBtn.style.background = primary;
+            backBtn.style.color = surface;
+
+            document.querySelectorAll('.material-btn').forEach(btn => {
+                btn.style.background = secondary;
+                btn.style.color = surface;
+            });
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            // Topic navigation
+            document.querySelectorAll('.topic-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const topic = btn.dataset.topic;
+                    showSection(topic + '-section');
+                });
+            });
+
+            // Back button
+            document.getElementById('back-btn').addEventListener('click', () => {
+                showSection('home-page');
+            });
+
+            // Atomic type buttons
+            document.querySelectorAll('.atomic-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    showAtomicType(btn.dataset.type);
+                });
+            });
+
+            // Radiation buttons
+            document.querySelectorAll('.radiation-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    showRadiation(btn.dataset.radiation);
+                });
+            });
+
+            // Material buttons
+            document.querySelectorAll('.material-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    testPenetration(btn.dataset.material);
+                });
+            });
+
+            // Half-life slider
+            const slider = document.getElementById('half-life-slider');
+            if (slider) {
+                slider.addEventListener('input', (e) => {
+                    updateHalfLife(parseInt(e.target.value));
+                });
+            }
+
+            // Application cards
+            document.querySelectorAll('.app-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const front = card.querySelector('.card-front');
+                    const back = card.querySelector('.card-back');
+                    
+                    if (front.style.display !== 'none') {
+                        front.style.display = 'none';
+                        back.style.display = 'block';
+                    } else {
+                        front.style.display = 'block';
+                        back.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Element SDK Integration
+        async function onConfigChange(config) {
+            applyConfig(config);
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.surface_color || defaultConfig.surface_color,
+                            set: (value) => {
+                                config.surface_color = value;
+                                window.elementSdk.setConfig({ surface_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                            set: (value) => {
+                                config.primary_action_color = value;
+                                window.elementSdk.setConfig({ primary_action_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                            set: (value) => {
+                                config.secondary_action_color = value;
+                                window.elementSdk.setConfig({ secondary_action_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: {
+                        get: () => config.font_family || defaultConfig.font_family,
+                        set: (value) => {
+                            config.font_family = value;
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    },
+                    fontSizeable: {
+                        get: () => config.font_size || defaultConfig.font_size,
+                        set: (value) => {
+                            config.font_size = value;
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["main_title", config.main_title || defaultConfig.main_title],
+                    ["subtitle", config.subtitle || defaultConfig.subtitle],
+                    ["intro_heading", config.intro_heading || defaultConfig.intro_heading],
+                    ["intro_text", config.intro_text || defaultConfig.intro_text]
+                ])
+            });
+        }
+
+        // Initial render
+        applyConfig(defaultConfig);
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b58facc941c6eef',t:'MTc2NzAwNzk3Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
